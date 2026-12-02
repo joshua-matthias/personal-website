@@ -350,9 +350,7 @@ html.lenis, html.lenis body { height: auto; }
 .polaroid--c { transform: rotate(-6deg); } .polaroid--d { transform: rotate(5deg); }
 .polaroid--c img, .polaroid--d img { aspect-ratio: 4/5; }
 .contact__center { text-align: center; display: flex; flex-direction: column; align-items: center; }
-.smiley { position: relative; width: clamp(96px, 12vw, 140px); aspect-ratio: 1; margin-bottom: -10px; border-radius: 50%; background: var(--yellow); border: 3px solid var(--ink); animation: bob 5s ease-in-out infinite; }
-.smiley::before { content: ""; position: absolute; left: 27%; top: 30%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); box-shadow: calc(clamp(96px, 12vw, 140px) * 0.37) 0 0 var(--ink); }
-.smiley::after { content: ""; position: absolute; left: 26%; top: 48%; width: 48%; height: 24%; border-bottom: 4px solid var(--ink); border-radius: 0 0 100px 100px; box-shadow: inset 0 0 0 transparent; }
+.smiley { display: block; width: clamp(96px, 12vw, 140px); height: auto; margin-bottom: -6px; image-rendering: pixelated; animation: bob 5s ease-in-out infinite; }
 .contact__title { font-size: clamp(4rem, 11vw, 9rem); white-space: nowrap; }
 .contact__hand { margin-top: 14px; max-width: 24ch; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.2; color: var(--ink-2); }
 .contact__note { margin-top: 28px; padding: 18px 28px 20px; background: var(--yellow-soft); box-shadow: 0 16px 28px -16px rgba(0, 0, 0, 0.5); transform: rotate(-1.5deg); }
@@ -525,3 +523,6 @@ html.lenis, html.lenis body { height: auto; }
 .cs-showcase--proto iframe { height: 700px; }
 .cs-showcase__note { margin-top: 8px; font-size: 0.85rem; color: var(--ink-2); }
 .cs-showcase__note a { font-weight: 700; border-bottom: 2px solid var(--yellow); }
+.cs-client img { width: 150px; height: auto; background: #fff; }
+.card__img--app > img[style] { background: none; }
+.polaroid--c { padding-bottom: 66px; } .polaroid--c figcaption { line-height: 1.05; padding: 0 6px; }
