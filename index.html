@@ -65,8 +65,8 @@
     </nav>
 
     <div class="nav__right">
-      <a class="dot dot--yellow" href="https://www.linkedin.com/in/joshua-matthias" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
-      <a class="dot dot--pink" href="https://github.com/joshua-matthias" target="_blank" rel="noopener" aria-label="GitHub">gh</a>
+      <a class="logo-link" href="https://www.linkedin.com/in/joshua-matthias" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="images/linkedin.png" alt="" width="28" height="28" /></a>
+      <a class="logo-link logo-link--round" href="https://github.com/joshua-matthias" target="_blank" rel="noopener" aria-label="GitHub"><img src="images/github.png" alt="" width="28" height="28" /></a>
       <a class="nav__contact" href="#contact" data-section="contact">♥ Contact</a>
     </div>
   </header>
@@ -83,20 +83,13 @@
   <main>
     <!-- ===================== 1. HERO ===================== -->
     <section class="hero" id="hero">
-      <!-- Faded, drifting photo wall behind the hero (built by script.js). Photos are listed in script.js under GRID_IMAGES. -->
-      <div class="hero__bg" id="heroBg" aria-hidden="true">
-        <div class="gm" id="gm"></div>
-        <div class="gm__dim" id="gmDim"></div>
-        <div class="gm__fade"></div>
-      </div>
-
-      <!-- Little round photos that float beside the headline -->
-      <span class="float float--l" aria-hidden="true"><img src="images/avatar-1.jpg" alt="" /></span>
-      <span class="float float--r" aria-hidden="true"><img src="images/avatar-2.jpg" alt="" /></span>
+      <!-- Scrapbook photos that sit beside the headline -->
+      <figure class="float float--l" aria-hidden="true"><span class="strip"></span><img src="images/grid/expo.jpg" alt="" /></figure>
+      <figure class="float float--r" aria-hidden="true"><span class="strip strip--yellow"></span><img src="images/grid/handshake.jpg" alt="" /></figure>
 
       <div class="hero__inner">
         <p class="hand hero__hi" data-hero-fade>my name is
-          <svg class="scribble" viewBox="0 0 90 12" aria-hidden="true"><path d="M2 8 C 18 2, 30 11, 46 6 S 76 3, 88 7"/><path d="M10 11 C 30 6, 56 11, 80 9"/></svg>
+          <svg class="scribble" viewBox="0 0 120 16" aria-hidden="true"><path d="M4 5 Q 60 14 116 5"/><path d="M14 11 Q 60 19 106 11"/></svg>
         </p>
 
         <!-- [EDIT ME] Your name in big pixel letters, plus the four little stickers around it -->
@@ -107,10 +100,10 @@
           <span class="tag tag--mint namebox__t1">Ship things</span>
           <span class="tag tag--cream namebox__t2">Obsess over users</span>
           <span class="tape tape--yellow namebox__t3">Product thinker<svg viewBox="0 0 28 20" aria-hidden="true"><path d="M2 18 C 8 6, 16 4, 26 3 M26 3 l-8 -1 M26 3 l-3 7"/></svg></span>
-          <span class="tape tape--mint namebox__t4">Singapore</span>
+          <span class="tape tape--mint namebox__t4">📍 Singapore</span>
         </div>
 
-        <p class="mono hero__status" data-hero-fade><i></i>Building products across AI, marketing &amp; policy</p>
+        <p class="mono hero__status" data-hero-fade><i></i>Open to new work and good problems</p>
 
         <!-- [EDIT ME] The big line. The yellow marker goes around the <mark> part. -->
         <p class="hero__headline" id="heroTitle">I turn messy problems into <mark class="hl-mark">products people actually use.</mark></p>
@@ -134,8 +127,7 @@
         <span class="deco deco--ring" data-speed="-70" data-rotate="120" style="left:46%;top:6%"></span>
       </div>
       <div class="container">
-        <p class="hand label reveal">about me!</p>
-        <h2 class="pixel sec-title reveal">About</h2>
+        <h2 class="pixel sec-title reveal">About me</h2>
 
         <div class="about__grid">
           <div class="about__photos">
@@ -143,21 +135,18 @@
             <figure class="polaroid polaroid--a reveal">
               <span class="strip strip--blue"></span>
               <img src="images/profile.jpg" alt="Portrait of Joshua Matthias" width="941" height="1365" loading="lazy" />
-              <figcaption class="hand">hi, it's me</figcaption>
+              
             </figure>
             <figure class="polaroid polaroid--b reveal">
               <span class="strip strip--yellow"></span>
               <img src="images/grid/apple-developer-center.jpg" alt="Joshua and teammates at the Apple Developer Center" width="900" height="675" loading="lazy" />
-              <figcaption class="hand">hack night</figcaption>
+              <figcaption class="hand">Apple Spatial Hack 2026</figcaption>
             </figure>
           </div>
 
           <div class="about__text">
-            <span class="boxed hand reveal">what's up</span>
-            <!-- [EDIT ME] Your intro. The blue words are wrapped in <span class="hl">. -->
-            <p class="lead reveal">I'm Joshua, your go-to human for solving complex business problems with tech. I work at the intersection of <span class="hl">policy</span>, <span class="hl">technology</span>, and <span class="hl">human experience</span>.</p>
-            <p class="reveal">With 2+ years of internship experience from digital marketing to AI transformation and law, I bridge the gap between technical teams and the non-technical audiences they build for.</p>
-            <p class="reveal">When I'm not at my desk, you'll find me going for long runs, taking pictures at the latest museum exhibition, or starting events that bring communities together.</p>
+            <p class="lead--hand reveal">I'm Joshua, your go-to human for solving complex business problems with tech. I work at the intersection of <span class="hl">marketing</span>, <span class="hl">product building</span>, and <span class="hl">user experience</span>.</p>
+            <p class="lead--hand reveal">With 2+ years of internship experience from digital marketing to AI transformation and law, I bridge the gap between technical teams and Marketing teams to build products that bring joy to users.</p>
 
             <!-- [EDIT ME] Skill stickers. Colours: yellow, pink, green, blue, mint -->
             <div class="skills reveal">
@@ -241,7 +230,7 @@
           </article>
 
           <!-- 02 AI + product: Just Say, Ah! -->
-          <article class="card is-clickable" data-case="case-just-say-ahh" data-category="ai product">
+          <article class="card is-clickable" data-case="case-just-say-ahh" data-category="ai">
             <span class="card__tab card__tab--ai">Project 02 · AI</span>
             <div class="card__img card__img--shot">
               <img src="images/just-say-ahh.jpg" alt="Just Say, Ah! app screen with a large red Start briefing button" loading="lazy" width="605" height="592" />
@@ -256,7 +245,7 @@
           </article>
 
           <!-- 03 AI + product: Spatial Notetaking Tool -->
-          <article class="card is-clickable" data-case="case-spatial-notetaking" data-category="ai product">
+          <article class="card is-clickable" data-case="case-spatial-notetaking" data-category="ai">
             <span class="card__tab card__tab--ai">Project 03 · AI</span>
             <div class="card__img card__img--group"><img src="images/spatial-notetaking.jpg" alt="Joshua and teammates at the Apple Developer Center in Singapore" loading="lazy" width="1200" height="900" /></div>
             <div class="card__body">
@@ -271,18 +260,9 @@
           <!-- 04 Product: Innovation Made Possible -->
           <article class="card is-clickable" data-case="case-imp-bakery" data-category="product">
             <span class="card__tab card__tab--product">Project 04 · Product</span>
-            <div class="card__img">
-              <!-- A picture built from sticky notes. [EDIT ME] swap for a screenshot of your prototype if you like. -->
-              <div class="cover cover--hmw" role="img" aria-label="Sticky notes showing the pain points, smile points and the how-might-we question for neighbourhood bakeries">
-                <span class="sticky sticky--pink s1"><b>PAIN</b>dirty trays &amp; tongs</span>
-                <span class="sticky sticky--mint s2"><b>SMILE</b>bakeries nearby</span>
-                <span class="sticky sticky--sky s3"><b>PAIN</b>long queues</span>
-                <span class="sticky sticky--yellow s4"><b>HMW</b>keep shared utensils clean?</span>
-                <svg class="cover__arrows" viewBox="0 0 400 250" aria-hidden="true"><path d="M110 78 C 150 100, 175 120, 200 150"/><path d="M290 80 C 255 105, 230 125, 215 150"/></svg>
-              </div>
-            </div>
+            <div class="card__img card__img--app"><img src="images/imp-app.jpg" alt="Screens of the BreadTalk bakery pre-order app: language, pickup timeslot, product listings, rewards, product info and order ready" loading="lazy" width="1500" height="480" /></div>
             <div class="card__body">
-              <span class="win-pill">✏️ 21 feedback entries, each answered with a decision</span>
+              <span class="win-pill">📱 14 users tested the app · 7 improvements made</span>
               <h3>Innovation Made Possible</h3>
               <p>A design thinking project at Ngee Ann Polytechnic: from an opportunity statement on neighbourhood bakeries to two tested prototypes and a final pitch.</p>
               <ul class="tags"><li>Design thinking</li><li>User research</li><li>Prototyping</li></ul>
@@ -319,7 +299,7 @@
           </article>
 
           <!-- 07 Marketing + product: The Common Sock -->
-          <article class="card is-clickable" data-case="case-the-common-sock" data-category="marketing product">
+          <article class="card is-clickable" data-case="case-the-common-sock" data-category="marketing">
             <span class="card__tab card__tab--marketing">Project 07 · Marketing</span>
             <div class="card__img"><img src="images/the-common-sock-display.jpg" alt="The Common Sock retail display with a QR code sign and hanging socks" loading="lazy" width="1200" height="900" /></div>
             <div class="card__body">
@@ -348,11 +328,10 @@
       </div>
 
       <div class="sq__pin" id="sqPin">
-        <!-- Animated galaxy of stars (drawn by script.js). Move your mouse over the section: the stars drift away from it. -->
-        <div class="sq__galaxy" id="sqGalaxy" aria-hidden="true"></div>
+        <!-- Whiteboard: move your cursor over the section and it draws, then the ink fades (drawn by script.js) -->
+        <canvas class="sq__draw" id="sqDraw" aria-hidden="true"></canvas>
         <div class="container sq__head">
-          <p class="hand label label--light reveal">just for fun</p>
-          <h2 class="pixel sec-title sec-title--light reveal">Side quests</h2>
+          <h2 class="pixel sec-title reveal">Side quests</h2>
           <p class="sq__intro reveal">When I'm not at my desk, I'm exploring.</p>
         </div>
 
@@ -373,8 +352,8 @@
                 <h3>tAIste Labs</h3>
                 <p>Helping early career builders navigate AI well.</p>
                 <div class="quest__btns">
-                  <button type="button" class="btn btn--white btn--sm" data-case="case-taiste-labs">Read the story ↗</button>
-                  <a class="btn btn--outline-light btn--sm" href="https://www.instagram.com/taistelabs/" target="_blank" rel="noopener">Instagram ↗</a>
+                  <button type="button" class="btn btn--ink btn--sm" data-case="case-taiste-labs">Read the story ↗</button>
+                  <a class="btn btn--line btn--sm" href="https://www.instagram.com/taistelabs/" target="_blank" rel="noopener">Instagram ↗</a>
                 </div>
               </div>
               <div class="quest__photos" aria-hidden="true">
@@ -556,19 +535,17 @@
       </section>
       <div class="cs-body">
         <div class="cs-main">
-          <div class="cover cover--hmw cover--lg" role="img" aria-label="Sticky notes showing the pain points, smile points and the how-might-we question for neighbourhood bakeries">
-            <span class="sticky sticky--pink s1"><b>PAIN</b>dirty trays &amp; tongs</span>
-            <span class="sticky sticky--mint s2"><b>SMILE</b>bakeries nearby</span>
-            <span class="sticky sticky--sky s3"><b>PAIN</b>long queues</span>
-            <span class="sticky sticky--yellow s4"><b>HMW</b>keep shared utensils clean?</span>
-            <svg class="cover__arrows" viewBox="0 0 400 250" aria-hidden="true"><path d="M110 78 C 150 100, 175 120, 200 150"/><path d="M290 80 C 255 105, 230 125, 215 150"/></svg>
+          <div class="cs-showcase">
+            <p class="cs-subhead">Final pitch</p>
+            <iframe src="documents/imp-final-pitch.pdf#view=FitH&amp;navpanes=0" title="IMPress! Final Pitch slides" loading="lazy"></iframe>
+            <p class="cs-showcase__note">Scroll through the slides above, or <a href="documents/imp-final-pitch.pdf" target="_blank" rel="noopener">open the full PDF ↗</a></p>
           </div>
 
           <div class="cs-stats">
-            <div class="cs-stat"><strong>21</strong><span>feedback entries, each answered</span></div>
-            <div class="cs-stat"><strong>2</strong><span>prototypes tested</span></div>
-            <div class="cs-stat"><strong>20s</strong><span>UV cycle for trays and tongs</span></div>
-            <div class="cs-stat"><strong>4</strong><span>app languages</span></div>
+            <div class="cs-stat"><strong>14</strong><span>users tested the pre-order app (5 interviews, 9 survey responses)</span></div>
+            <div class="cs-stat"><strong>11</strong><span>users tested the UV unit (5 interviews, 6 survey responses)</span></div>
+            <div class="cs-stat"><strong>100%</strong><span>of UV testers would prefer bakeries with the process</span></div>
+            <div class="cs-stat"><strong>7</strong><span>app improvements made from user feedback</span></div>
           </div>
 
           <section class="cs-sec"><h4>About the Project</h4>
@@ -616,15 +593,6 @@
             <div class="cs-docs">
               <div class="doc">
                 <span class="doc__badge doc__badge--ppt">PPTX</span>
-                <div><b>Final pitch</b><span>The group presentation we pitched at the end of the module.</span></div>
-                <div class="doc__btns">
-                  <a class="btn btn--line btn--sm" href="https://drive.google.com/file/d/1m5HRmiPQUkop3GZ0qgB58vIiMuerHUTH/view" target="_blank" rel="noopener">Open ↗</a>
-                  <button type="button" class="btn btn--ink btn--sm" data-embed="https://drive.google.com/file/d/1m5HRmiPQUkop3GZ0qgB58vIiMuerHUTH/preview">Preview here</button>
-                </div>
-                <div class="doc__frame"></div>
-              </div>
-              <div class="doc">
-                <span class="doc__badge doc__badge--ppt">PPTX</span>
                 <div><b>Ideation presentation</b><span>Pain and smile points, and our first exploration of ideas.</span></div>
                 <div class="doc__btns">
                   <a class="btn btn--line btn--sm" href="https://drive.google.com/file/d/1DZqgkNPKoMMCZnT5N2G0Hy44GibcOxvk/view" target="_blank" rel="noopener">Open ↗</a>
@@ -646,11 +614,11 @@
         </div>
         <aside class="cs-side">
           <dl>
-            <dt>My role</dt><dd class="cs-strong">Team Member, Group 1</dd>
+            <dt>My role</dt><dd class="cs-strong">Team Leader</dd>
             <dt>Team</dt><dd>Team of five at Ngee Ann Polytechnic</dd>
             <dt>Tools &amp; skills</dt><dd><ul class="tags"><li>Design thinking</li><li>User interviews</li><li>Surveys</li><li>Marvel prototype</li><li>Cardboard prototype</li></ul></dd>
           </dl>
-          <a class="btn btn--ink" href="https://drive.google.com/file/d/1m5HRmiPQUkop3GZ0qgB58vIiMuerHUTH/view" target="_blank" rel="noopener">Open the final pitch ↗</a>
+          <a class="btn btn--ink" href="documents/imp-final-pitch.pdf" target="_blank" rel="noopener">Open the final pitch ↗</a>
         </aside>
       </div>
     </template>
@@ -665,6 +633,12 @@
         <div class="cs-main">
           <figure class="cs-fig cs-fig--cover"><img src="images/proid-screens.jpg" alt="Six screens of the prototype: home, food stats, barcode scan, expiring soon, community forum and rewards" loading="lazy" /></figure>
 
+          <div class="cs-showcase cs-showcase--proto">
+            <p class="cs-subhead">Interactive prototype</p>
+            <iframe src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FHnxAzZS7pmVMYQhWoRTg67%2FPROID-Group-2-app-Final-prototype%3Fnode-id%3D3-3%26t%3DiotsU1ZsDdvd9wju-1%26scaling%3Dscale-down%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Interactive Figma prototype of the food waste app" loading="lazy" allowfullscreen></iframe>
+            <p class="cs-showcase__note">Click through the app right here, or <a href="https://www.figma.com/proto/HnxAzZS7pmVMYQhWoRTg67/PROID-Group-2-app-Final-prototype?node-id=3-3&amp;t=iotsU1ZsDdvd9wju-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">open it in Figma ↗</a></p>
+          </div>
+
           <div class="cs-stats">
             <div class="cs-stat"><strong>43</strong><span>survey respondents</span></div>
             <div class="cs-stat"><strong>93%</strong><span>more willing to use the app with the new features</span></div>
@@ -677,49 +651,8 @@
             <p>It is another clean run through the product management workflow: get an idea, test the solution with real people, then ask how feasible it really is.</p>
           </section>
 
-          <section class="cs-sec"><h4>The Challenge</h4>
-            <p>Food waste involves several parties. We mapped three stakeholders (households, the government and supermarkets) and traced the waste back to two root causes.</p>
-            <div class="cs-notes">
-              <span class="sticky sticky--pink"><b>ROOT CAUSE</b>Improper food storage: confusion between "best by" and "use by", little storage know-how, and food forgotten at the back of the fridge.</span>
-              <span class="sticky sticky--pink"><b>ROOT CAUSE</b>Leftovers go to waste: a stigma around eating leftovers and little awareness of how to give them a new life.</span>
-              <span class="sticky sticky--sky"><b>STAKEHOLDERS</b>Households, the government and supermarkets.</span>
-            </div>
-          </section>
-
-          <section class="cs-sec"><h4>My Process</h4>
-            <ol class="cs-steps">
-              <li><b>Define</b><span>Wrote the focused driving question, mapped the stakeholders and named the root causes.</span></li>
-              <li><b>Ideate</b><span>Looked at plug-and-play options on top of apps shoppers already use: FairPrice, Cold Storage and Giant. We chose the NTUC FairPrice Scan &amp; Go app.</span></li>
-              <li><b>Prototype</b><span>Designed an interactive Figma prototype of a plug-in to the Scan &amp; Go app that makes cutting food waste convenient and rewarding.</span></li>
-              <li><b>Test</b><span>Ran a user acceptance survey with 43 respondents on the new features.</span></li>
-              <li><b>Reflect</b><span>After the build, we reflected on whether it could work in the real world: technical feasibility, economic feasibility, user acceptance and marketing strategy.</span></li>
-            </ol>
-
-            <p class="cs-subhead">What we built</p>
-            <ul class="cs-features">
-              <li><b>Singpass sign-in</b><span>Verifies identity and postal code so rewards cannot be gamed, with an option to merge data with others in the same household.</span></li>
-              <li><b>Green Dashboard</b><span>Food items thrown this week and month, the top wasted foods, tips to cut waste, and the impact shown in gallons of petrol.</span></li>
-              <li><b>Scan &amp; Go</b><span>Scan a barcode to see nutrition, the expiry date and the linkpoints you earn by buying through the app.</span></li>
-              <li><b>Grocery in-store</b><span>A household inventory with expiry dates, so nobody over-buys by accident.</span></li>
-              <li><b>Expiry reminders</b><span>A nudge three days before an item expires, sorted into safe to share or not.</span></li>
-              <li><b>Share or donate</b><span>Safe items go to the community board, and a guide shows what food banks accept.</span></li>
-              <li><b>FairPrice Forum</b><span>A digital bulletin board to share recipes and offer extra groceries to neighbours.</span></li>
-              <li><b>Green News</b><span>Short reads on food waste and sustainability inside the app.</span></li>
-              <li><b>Rewards</b><span>Linkpoints for every scanned item, redeemable for dining vouchers and discounts.</span></li>
-            </ul>
-          </section>
-
           <section class="cs-sec"><h4>Project Files</h4>
             <div class="cs-docs">
-              <div class="doc">
-                <span class="doc__badge doc__badge--fig">FIGMA</span>
-                <div><b>Interactive prototype</b><span>The clickable app prototype. Try it right here.</span></div>
-                <div class="doc__btns">
-                  <a class="btn btn--line btn--sm" href="https://www.figma.com/proto/HnxAzZS7pmVMYQhWoRTg67/PROID-Group-2-app-Final-prototype?node-id=3-3&amp;t=iotsU1ZsDdvd9wju-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">Open ↗</a>
-                  <button type="button" class="btn btn--ink btn--sm" data-embed="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FHnxAzZS7pmVMYQhWoRTg67%2FPROID-Group-2-app-Final-prototype%3Fnode-id%3D3-3%26t%3DiotsU1ZsDdvd9wju-1%26scaling%3Dscale-down%26content-scaling%3Dfixed%26page-id%3D0%253A1">Try it here</button>
-                </div>
-                <div class="doc__frame"></div>
-              </div>
               <div class="doc">
                 <span class="doc__badge doc__badge--pdf">PDF</span>
                 <div><b>Prototype walkthrough</b><span>A screen-by-screen tour of what each feature does.</span></div>
@@ -743,7 +676,7 @@
         </div>
         <aside class="cs-side">
           <dl>
-            <dt>My role</dt><dd class="cs-strong">Team Member</dd>
+            <dt>My role</dt><dd class="cs-strong">Team Leader</dd>
             <dt>Team</dt><dd>Multidisciplinary team of five at Ngee Ann Polytechnic</dd>
             <dt>Tools &amp; skills</dt><dd><ul class="tags"><li>Figma prototyping</li><li>User acceptance survey</li><li>Feasibility analysis</li><li>Product thinking</li></ul></dd>
           </dl>
