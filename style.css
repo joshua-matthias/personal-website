@@ -532,3 +532,9 @@ html.lenis, html.lenis body { height: auto; }
 .cs-visit figcaption { font-size: 0.92rem; line-height: 1.45; color: var(--ink-2); max-width: 30ch; }
 .cs-visit figcaption b { display: block; margin-bottom: 4px; font-family: var(--font-hand); font-size: 1.35rem; color: var(--ink); }
 @media (max-width: 560px) { .cs-visit { flex-direction: column; align-items: flex-start; } .cs-visit img { width: 100%; } }
+.cs-pair { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; align-items: center; margin-bottom: 34px; }
+.cs-pair img { width: 100%; height: 100%; object-fit: cover; border: 6px solid #fff; box-shadow: 0 14px 24px -14px rgba(0, 0, 0, 0.5); }
+.cs-pair__a { transform: rotate(-1deg); aspect-ratio: 4/3; } .cs-pair__b { transform: rotate(1.4deg); object-fit: contain !important; background: #fff; aspect-ratio: 3/4; }
+.cs-poster { display: block; margin-top: 16px; max-width: 520px; border: 6px solid #fff; box-shadow: 0 14px 24px -14px rgba(0, 0, 0, 0.5); }
+.cs-poster img { width: 100%; height: auto; }
+@media (max-width: 560px) { .cs-pair { grid-template-columns: 1fr; } }
