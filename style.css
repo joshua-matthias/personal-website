@@ -523,7 +523,8 @@ html.lenis, html.lenis body { height: auto; }
 .cs-showcase--proto iframe { height: 700px; }
 .cs-showcase__note { margin-top: 8px; font-size: 0.85rem; color: var(--ink-2); }
 .cs-showcase__note a { font-weight: 700; border-bottom: 2px solid var(--yellow); }
-.cs-client img { width: 150px; height: auto; background: #fff; }
+.cs-client img { width: auto; height: auto; max-width: 170px; max-height: 70px; background: #fff; }
+.cs-client--tall img { max-height: 110px; }
 .card__img--app > img[style] { background: none; }
 .polaroid--c { padding-bottom: 66px; } .polaroid--c figcaption { line-height: 1.05; padding: 0 6px; }
 .cs-title--long { font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height: 0.95; }
