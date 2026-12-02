@@ -31,8 +31,8 @@
     direction: "alternate", // "left", "right" or "alternate"
     parallax: 0.5,        // how much the rows slide when you move the mouse
     spotlight: 0.6,       // how much brighter the area under the mouse gets
-    dim: 0.35,            // how dark the photos are overall
-    fade: 0.5,            // how strongly the edges fade into navy
+    dim: 0.68,            // how washed-out (paper coloured) the photos are overall
+    fade: 0.5,            // how strongly the edges fade into the paper
     grayscale: false
   };
   var SMOOTH_SCROLL_SPEED = 0.1; // lower = silkier / slower (0.05 – 0.15 is a good range)
@@ -116,7 +116,7 @@
 
   // Highlight the link for the section you're looking at
   var linkFor = {};
-  $$(".nav__links a").forEach(function (a) { linkFor[a.dataset.section] = a; });
+  $$("#nav a[data-section]").forEach(function (a) { linkFor[a.dataset.section] = a; });
   if ("IntersectionObserver" in window) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -166,6 +166,20 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
+  // "Preview here" buttons inside a case study load the Google Drive preview only when clicked
+  caseContent.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-embed]");
+    if (!btn) return;
+    var frame = $(".doc__frame", btn.closest(".doc"));
+    if (frame.classList.contains("is-open")) { frame.classList.remove("is-open"); frame.innerHTML = ""; btn.textContent = btn.dataset.embed.indexOf("figma.com") > -1 ? "Try it here" : "Preview here"; return; }
+    frame.innerHTML = '<iframe src="' + btn.dataset.embed + '" title="Document preview" loading="lazy"></iframe><small>If the preview is slow or blank, use Open to view it on Google Drive.</small>';
+    var ifr = $("iframe", frame);
+    if (btn.dataset.embed.indexOf("figma.com") > -1) ifr.style.height = "680px";
+    else if (/\.pdf/i.test(btn.dataset.embed)) ifr.style.height = "520px";
+    frame.classList.add("is-open");
+    btn.textContent = btn.dataset.embed.indexOf("figma.com") > -1 ? "Close prototype" : "Close preview";
+  });
+
   $$("[data-case]").forEach(function (el) {
     el.addEventListener("click", function (e) {
       if (el.tagName === "ARTICLE" && e.target.closest("a, button")) return; // the button handles its own click
@@ -207,7 +221,7 @@
     function setDim() {
       var inner = GRID.dim * (1 - GRID.spotlight);
       dimEl.style.background =
-        "radial-gradient(circle 380px at var(--mx, -999px) var(--my, -999px), rgba(5,11,31," + inner.toFixed(3) + ") 0%, rgba(5,11,31," + GRID.dim + ") 100%), rgba(5,11,31," + GRID.dim + ")";
+        "radial-gradient(circle 380px at var(--mx, -999px) var(--my, -999px), rgba(248,248,244," + inner.toFixed(3) + ") 0%, rgba(248,248,244," + GRID.dim + ") 100%)";
     }
     function build() {
       root.innerHTML = ""; rows = [];
@@ -247,7 +261,7 @@
       var r = hero.getBoundingClientRect();
       dimEl.style.setProperty("--mx", (mouse.x * r.width) + "px");
       dimEl.style.setProperty("--my", ((1 - mouse.y) * r.height) + "px");
-      dimEl.style.opacity = 0.35 + 0.65 * mouse.on;
+      
     }
     function frame(ms) {
       var dt = Math.min(0.05, (ms - last) / 1000); last = ms;
@@ -553,8 +567,12 @@ void main() {
   } else {
     var words = splitWords($("#heroTitle"));
     var tl = gsap.timeline({ defaults: { ease: "power4.out" }, delay: 0.15 });
-    tl.from(words, { yPercent: 115, rotate: 4, duration: 1.1, stagger: 0.07 })
-      .from(heroFades, { y: 24, opacity: 0, duration: 0.9, stagger: 0.12 }, "-=0.6");
+    tl.from(heroFades.slice(0, 1), { y: 14, opacity: 0, duration: 0.6 })
+      .from("#nameBox", { scale: 0.88, opacity: 0, rotate: -2, duration: 0.9, ease: "back.out(1.7)" }, "-=0.3")
+      .fromTo(".namebox__line", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.1, ease: "power2.inOut" }, "-=0.6")
+      .from(".namebox .tag, .namebox .tape, .corner", { scale: 0, opacity: 0, duration: 0.5, stagger: 0.08, ease: "back.out(2.4)" }, "-=0.5")
+      .from(words, { yPercent: 115, rotate: 4, duration: 1.1, stagger: 0.07 }, "-=0.4")
+      .from(heroFades.slice(1), { y: 24, opacity: 0, duration: 0.9, stagger: 0.12 }, "-=0.6");
 
     // Gentle parallax: hero text drifts up and fades as you scroll away
     gsap.to(".hero__inner", {
@@ -576,16 +594,6 @@ void main() {
     ScrollTrigger.batch(".reveal-card", {
       start: "top 90%", once: true,
       onEnter: function (batch) { gsap.from(batch, { y: 40, opacity: 0, scale: 0.94, duration: 0.9, stagger: 0.12, ease: "power3.out", clearProps: "transform,opacity" }); }
-    });
-
-    // Photo: slight scale as it enters
-    gsap.from(".about__photo img", {
-      scale: 1.25, duration: 1.8, ease: "power3.out",
-      scrollTrigger: { trigger: ".about__photo", start: "top 85%", once: true }
-    });
-    gsap.fromTo(".about__photo img", { yPercent: -5 }, {
-      yPercent: 5, ease: "none",
-      scrollTrigger: { trigger: ".about__photo", start: "top bottom", end: "bottom top", scrub: true }
     });
 
     // Contact headline: word reveal
@@ -615,7 +623,7 @@ void main() {
       if (busy || btn.classList.contains("is-active")) return;
       filterBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
       var f = btn.dataset.filter;
-      var show = cards.filter(function (c) { return f === "all" || c.dataset.category === f; });
+      var show = cards.filter(function (c) { return f === "all" || (" " + c.dataset.category + " ").indexOf(" " + f + " ") > -1; });
 
       function swap() {
         cards.forEach(function (c) { c.style.display = show.indexOf(c) > -1 ? "" : "none"; });
